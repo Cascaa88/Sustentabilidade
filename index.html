@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logística Reversa - E-Lixo Boa Vista</title>
+    <style>
+        :root {
+            --primary: #27ae60;
+            --secondary: #2ecc71;
+            --warning: #f1c40f;
+            --accent: #3498db;
+            --dark: #2c3e50;
+            --light: #f4f9f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            background: white;
+            margin: 20px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 10px solid var(--primary);
+        }
+
+        h1 { color: var(--primary); margin-bottom: 5px; }
+        .location { color: #7f8c8d; font-style: italic; margin-bottom: 20px; font-size: 0.9em; }
+
+        .warning-box {
+            background-color: var(--warning);
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .info-list {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary);
+            margin-bottom: 25px;
+        }
+
+        .info-list ul {
+            padding-left: 20px;
+        }
+
+        /* Calculadora de Impacto */
+        .impact-calc {
+            margin: 30px 0;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            border: 1px dashed var(--primary);
+        }
+
+        .impact-calc select {
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--primary);
+            min-height: 1.2em;
+        }
+
+        /* Seção de Locais */
+        .locations-section {
+            margin-top: 30px;
+            text-align: left;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .location-item {
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+        }
+
+        .location-item:last-child { border-bottom: none; }
+
+        .location-item strong { color: var(--accent); }
+
+        .maps-btn {
+            display: block;
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .maps-btn:hover { background: #2980b9; }
+
+        .footer-note {
+            font-size: 0.8em;
+            color: #95a5a6;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>♻️ Descarte Consciente: E-Lixo</h1>
+        <p class="location">Comunidade: Rua 31 de Abril - Bairro Boa Vista, Fortaleza-CE</p>
+        
+        <p>Olá, vizinho! O hardware que você não usa mais pode ser reaproveitado através da <strong>Logística Reversa</strong>. Não deixe metais pesados poluírem nossa cidade.</p>
+        
+        <div class="warning-box">
+            <span>⚠️</span> 
+            <span>NÃO JOGUE ELETRÔNICOS NO LIXO COMUM!</span>
+        </div>
+
+        <div class="info-list">
+            <strong>✅ O que coletamos neste ponto:</strong>
+            <ul>
+                <li>Mouses, teclados e fones de ouvido</li>
+                <li>Cabos, carregadores e fontes de PC</li>
+                <li>Placas de vídeo, HDs, memórias e CPUs</li>
+                <li>Celulares e tablets antigos</li>
+            </ul>
+        </div>
+
+        <div class="impact-calc">
+            <strong>📊 Qual o impacto do seu descarte?</strong>
+            <p>Selecione um item para ver quanta água você ajuda a preservar:</p>
+            <select id="itemSelect" onchange="calcularImpacto()">
+                <option value="0">-- Selecione um componente --</option>
+                <option value="600000">1 Bateria de Smartphone</option>
+                <option value="50000">1 Mouse ou Teclado</option>
+                <option value="1000000">1 Placa-mãe ou GPU</option>
+                <option value="2000">1 Pilha Alcalina</option>
+            </select>
+            <div id="result">Faça sua parte pela Cadeia Verde!</div>
+        </div>
+
+        <div class="locations-section">
+            <strong>📍 Onde esses materiais são destinados:</strong>
+            
+            <div class="location-item">
+                <strong>Ecoponto Castelão:</strong> Localizado na Av. Alberto Craveiro. É o ponto oficial mais próximo da Boa Vista para grandes volumes.
+            </div>
+            
+            <div class="location-item">
+                <strong>Shopping RioMar Fortaleza:</strong> Possui coletores da Green Eletron para pequenos e médios eletrônicos.
+            </div>
+            
+            <div class="location-item">
+                <strong>Redes de Varejo:</strong> Lojas como Leroy Merlin e grandes supermercados possuem pontos de coleta para pilhas e lâmpadas.
+            </div>
+
+            <a href="https://www.google.com/maps/search/Ecopontos+Fortaleza" target="_blank" class="maps-btn">
+                📍 Abrir Mapa de Ecopontos
+            </a>
+        </div>
+
+        <p style="margin-top: 30px; font-size: 0.9em;">
+            Projeto de Extensão Universitária <br>
+            <strong>Disciplina: Cadeia Verde e Logística Reversa</strong>
+        </p>
+
+        <div class="footer-note">
+            Lei Federal nº 12.305/2010 (PNRS) <br>
+            Fortaleza, Ceará - 2026
+        </div>
+    </div>
+
+    <script>
+        function calcularImpacto() {
+            const select = document.getElementById('itemSelect');
+            const resultDiv = document.getElementById('result');
+            const litros = select.value;
+
+            if (litros > 0) {
+                // Formatação de números para o padrão brasileiro
+                const litrosFormatados = Number(litros).toLocaleString('pt-BR');
+                resultDiv.innerHTML = `✅ Sensacional! Você evitou a contaminação de <strong>${litrosFormatados} litros</strong> de água!`;
+                resultDiv.style.color = "#27ae60";
+            } else {
+                resultDiv.innerHTML = "Faça sua parte pela Cadeia Verde!";
+                resultDiv.style.color = "#27ae60";
+            }
+        }
+    </script>
+
+</body>
+</html>
